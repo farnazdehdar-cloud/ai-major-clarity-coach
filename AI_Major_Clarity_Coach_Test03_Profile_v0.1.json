@@ -1,0 +1,236 @@
+{
+  "schema_version": "0.1",
+  "student_context": {
+    "decision_stage": "comparing",
+    "academic_track": "math",
+    "grade": null,
+    "candidate_major_names": [
+      "مهندسی کامپیوتر",
+      "مهندسی صنایع"
+    ]
+  },
+  "profile": {
+    "interests": [
+      {
+        "id": "interests_001",
+        "value": "علاقه به حل مسئله بعد از فهمیدن درس",
+        "evidence": "حل کردن مساله. وقتی زیاد درس میخوندم و خوب میفهمیدمش و بعد شروع میکردم به مسیله حل کردن و تمرین کردن",
+        "evidence_type": "direct_statement",
+        "review_status": "confirmed"
+      },
+      {
+        "id": "interests_002",
+        "value": "علاقه به حل مسائل ریاضیات",
+        "evidence": "مسایل ریاضیات",
+        "evidence_type": "direct_statement",
+        "review_status": "confirmed"
+      },
+      {
+        "id": "interests_003",
+        "value": "احساس خوشایند هنگام حل موفق مسئله دشوار",
+        "evidence": "و وقتی حلش میکنم لحظه ی خیلی خوبیه",
+        "evidence_type": "direct_statement",
+        "review_status": "confirmed"
+      }
+    ],
+    "strengths": [
+      {
+        "id": "strengths_001",
+        "value": "گزارش تلاش برای امتحان راه‌های مختلف حل مسئله؛ میزان موفقیت مستقل سنجیده نشده است",
+        "evidence": "راههای مختلف را امتحان میکنم.",
+        "evidence_type": "direct_statement",
+        "review_status": "confirmed"
+      },
+      {
+        "id": "strengths_002",
+        "value": "گزارش بهتر شدن تدریجی فهم مسئله بعد از شروع",
+        "evidence": "ولی وقتی شروع میکنم کم کم می فهمم.",
+        "evidence_type": "direct_statement",
+        "review_status": "confirmed"
+      },
+      {
+        "id": "strengths_003",
+        "value": "احتمال پشتکار در مواجهه با مسئله دشوار، نیازمند شواهد بیشتر",
+        "evidence": "راههای مختلف را امتحان میکنم.",
+        "evidence_type": "inference",
+        "review_status": "extracted"
+      }
+    ],
+    "values": [
+      {
+        "id": "values_001",
+        "value": "اهمیت انتخاب شخصی رشته",
+        "evidence": "من میخوام تصمیم خودم را بگیرم",
+        "evidence_type": "direct_statement",
+        "review_status": "confirmed"
+      },
+      {
+        "id": "values_002",
+        "value": "اهمیت لذت از رشته و توانمند شدن در آن",
+        "evidence": "رشته ی برم که واقعا لذت ببرم و توش خوب باشم",
+        "evidence_type": "direct_statement",
+        "review_status": "confirmed"
+      },
+      {
+        "id": "values_003",
+        "value": "تمایل به دنبال کردن اهداف کاری شخصی",
+        "evidence": "و اهداف کاری خودم را دنبال کنم",
+        "evidence_type": "direct_statement",
+        "review_status": "confirmed"
+      }
+    ],
+    "preferences": [
+      {
+        "id": "preferences_001",
+        "value": "اولویت نخست در سناریوی پروژه گروهی: برنامه‌ریزی و بهبود روند کار",
+        "evidence": "ب- ج-الف",
+        "evidence_type": "direct_statement",
+        "review_status": "confirmed"
+      },
+      {
+        "id": "preferences_002",
+        "value": "اولویت دوم در سناریوی پروژه گروهی: شناخت نیاز افراد و حل مشکلات",
+        "evidence": "ب- ج-الف",
+        "evidence_type": "direct_statement",
+        "review_status": "confirmed"
+      },
+      {
+        "id": "preferences_003",
+        "value": "اولویت سوم در سناریوی پروژه گروهی: طراحی راه‌حل فنی",
+        "evidence": "ب- ج-الف",
+        "evidence_type": "direct_statement",
+        "review_status": "confirmed"
+      },
+      {
+        "id": "preferences_004",
+        "value": "تمایل به امکان فعالیت کاری مستقل",
+        "evidence": "برای کامپیوتر میتونم برنامه نویس بشم و به طور مستقل فعالیت داشته باشم",
+        "evidence_type": "direct_statement",
+        "review_status": "confirmed"
+      },
+      {
+        "id": "preferences_005",
+        "value": "احتمال ترجیح فعالیت‌های فرایندی و انسانی به فعالیت فنی در موقعیت‌های مشابه؛ از یک سناریوی فرضی",
+        "evidence": "ب- ج-الف",
+        "evidence_type": "inference",
+        "review_status": "extracted"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "constraints_001",
+        "value": "شک اولیه به توانایی حل مسئله دشوار",
+        "evidence": "اولش فکر میکنم نمی تونم.",
+        "evidence_type": "direct_statement",
+        "review_status": "confirmed"
+      },
+      {
+        "id": "constraints_002",
+        "value": "خانواده کامپیوتر را برای امکان گرفتن پروژه شخصی پیشنهاد می‌کند؛ ادعای بازار کار تأیید نشده است",
+        "evidence": "میگن برم کامپیوتر که بعد بتونم برای خودم پروژه بگیرم.",
+        "evidence_type": "direct_statement",
+        "review_status": "confirmed"
+      },
+      {
+        "id": "constraints_003",
+        "value": "به گفته دانش‌آموز خانواده درباره صنایع اطلاعاتی ندارند",
+        "evidence": "خانواده ام در مورد صنایع نمیدونن.",
+        "evidence_type": "direct_statement",
+        "review_status": "confirmed"
+      }
+    ],
+    "major_knowledge": [
+      {
+        "id": "major_knowledge_001",
+        "value": "برداشت دانش‌آموز: صنایع الزاماً نیازمند کار در شرکت یا کارخانه است؛ صحت آن تأیید نشده است",
+        "evidence": "فکر میکنم برای صنایع حتما باید در یک شرکت یا کارخونه کار کنم",
+        "evidence_type": "direct_statement",
+        "review_status": "confirmed"
+      },
+      {
+        "id": "major_knowledge_002",
+        "value": "برداشت دانش‌آموز: کامپیوتر می‌تواند به برنامه‌نویسی و کار مستقل منجر شود؛ امکان و شرایط آن بررسی نشده است",
+        "evidence": "ولی برای کامپیوتر میتونم برنامه نویس بشم و به طور مستقل فعالیت داشته باشم و اهداف کاری خودم را دنبال کنم",
+        "evidence_type": "direct_statement",
+        "review_status": "confirmed"
+      }
+    ],
+    "uncertainties": [
+      {
+        "id": "uncertainties_001",
+        "value": "عملکرد تحصیلی فعلی در ریاضی معلوم نیست",
+        "evidence": null,
+        "evidence_type": "inference",
+        "review_status": "extracted"
+      },
+      {
+        "id": "uncertainties_002",
+        "value": "تجربه و میزان علاقه عملی به برنامه‌نویسی و الگوریتم‌ها مشخص نیست",
+        "evidence": null,
+        "evidence_type": "inference",
+        "review_status": "extracted"
+      },
+      {
+        "id": "uncertainties_003",
+        "value": "تجربه و میزان علاقه به آمار، مدل‌سازی، تحلیل فرایند و بهینه‌سازی مشخص نیست",
+        "evidence": null,
+        "evidence_type": "inference",
+        "review_status": "extracted"
+      },
+      {
+        "id": "uncertainties_004",
+        "value": "آگاهی از سرفصل‌ها و مسیرهای شغلی واقعی هر دو رشته بررسی نشده است",
+        "evidence": null,
+        "evidence_type": "inference",
+        "review_status": "extracted"
+      },
+      {
+        "id": "uncertainties_005",
+        "value": "قدرت اثرگذاری نظر خانواده بر تصمیم نهایی مشخص نیست",
+        "evidence": null,
+        "evidence_type": "inference",
+        "review_status": "extracted"
+      },
+      {
+        "id": "uncertainties_006",
+        "value": "امکان و الزامات کار مستقل در هر دو رشته هنوز بررسی نشده است",
+        "evidence": null,
+        "evidence_type": "inference",
+        "review_status": "extracted"
+      },
+      {
+        "id": "uncertainties_007",
+        "value": "از یک تجربه مشخص ریاضی، نوع مسئله و نتیجه مستقل قابل ارزیابی نیست",
+        "evidence": null,
+        "evidence_type": "inference",
+        "review_status": "extracted"
+      }
+    ]
+  },
+  "candidate_majors": [
+    {
+      "name": "مهندسی کامپیوتر",
+      "reason": "یکی از دو گزینه مقایسه. دانش‌آموز فعالیت مستقل و برنامه‌نویسی را به آن مرتبط می‌داند؛ این برداشت به همراه شناخت محتوای رشته و تجربه عملی نیازمند بررسی است. توصیه نهایی نیست.",
+      "evidence_item_ids": [
+        "major_knowledge_002",
+        "preferences_004",
+        "uncertainties_002",
+        "uncertainties_004"
+      ],
+      "review_status": "extracted"
+    },
+    {
+      "name": "مهندسی صنایع",
+      "reason": "یکی از دو گزینه مقایسه. دانش‌آموز بهبود روند کار را در سناریوی گروهی در اولویت قرار داده، اما تصور محدود بودن صنایع به استخدام در شرکت یا کارخانه هنوز بررسی نشده است. توصیه نهایی نیست.",
+      "evidence_item_ids": [
+        "preferences_001",
+        "major_knowledge_001",
+        "uncertainties_003",
+        "uncertainties_004"
+      ],
+      "review_status": "extracted"
+    }
+  ],
+  "next_action": "برای شناخت محتوای واقعی دو رشته، سرفصل‌های اصلی را مرور کن و یک مسئله مدرسه‌ای را یک بار با رویکرد نرم‌افزاری و بار دیگر با رویکرد بهبود فرایند بررسی کن؛ علاقه و دشواری تجربه‌شده را ثبت کن. از این تمرین انتخاب قطعی نتیجه نگیر.",
+  "review_completed": false
+}
