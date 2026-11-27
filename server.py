@@ -1,13 +1,13 @@
 """Local no-cloud report MVP: python server.py [port] (localhost-only)."""
 import json, sys
 from ai_engine import configured, AIError
-from llm_providers import provider_status,generate,ProviderError
+from llm_providers import provider_status, generate as generate_llm, ProviderError
 from activities import ACTIVITIES
 from ai_sessions import SessionStore
 from pathlib import Path
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse
-from report_engine import generate,apply_review,PROFILE_SCHEMA,REPORT_SCHEMA
+from report_engine import generate as generate_report, apply_review, PROFILE_SCHEMA, REPORT_SCHEMA
 BASE=Path(__file__).parent
 STORE=SessionStore()
 START=json.loads((BASE/'AI_Major_Clarity_Coach_Test03_Profile_v0.1.json').read_text(encoding='utf8'))
@@ -36,7 +36,7 @@ class Handler(BaseHTTPRequestHandler):
             if path=='/api/llm/check':
                 if body.get('consent') is not True:raise ValueError('برای فراخوانی آزمایشی مدل، رضایت صریح لازم است.')
                 if not configured():return self._json({'error':'ابتدا ارائه‌دهنده و کلید API را تنظیم کن.'},503)
-                reply=generate([{'role':'user','content':'فقط واژه «آماده» را به زبان فارسی بنویس.'}],timeout=20)
+                reply=generate_llm([{'role':'user','content':'فقط واژه «آماده» را به زبان فارسی بنویس.'}], timeout=20)
                 status=provider_status()
                 out={'success':True,'provider':status['provider'],'model':status['model'],'reply':reply[:150]}
             elif path=='/api/ai/start':
@@ -49,11 +49,11 @@ class Handler(BaseHTTPRequestHandler):
             elif path=='/api/ai/activity':out=STORE.do_activity(body['session_id'],body['activity_id'],body['answer'],body['reflection'])
             elif path=='/api/ai/challenge':out=STORE.challenge(body['session_id'],body['major'],body['supporting'],body['conflicting'],body['reflection'])
             elif path=='/api/ai/state':out=STORE.state(body['session_id'])
-            elif path=='/api/report':out=generate(body)
+            elif path=='/api/report':out=generate_report(body)
             elif path=='/api/review':
                 if body.get('profile',{}).get('review_completed'):raise ValueError('cannot edit already-finalized source in this demo')
                 reviewed=apply_review(body['profile'],body['decisions'])
-                out={'reviewed_profile':reviewed,'report':generate(reviewed)}
+                out={'reviewed_profile':reviewed,'report':generate_report(reviewed)}
             else:return self._json({'error':'not_found'},404)
             self._json(out)
         except (AIError,ProviderError) as e:self._json({'error':str(e)},502)

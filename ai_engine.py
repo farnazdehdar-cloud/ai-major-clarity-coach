@@ -42,6 +42,24 @@ def call_openrouter(messages, *, json_output=False, timeout=50):
     except ProviderError as e:raise ModelError(str(e)) from None
 
 
+# Explicit fallback questions keep a student from being blocked by model formatting failures.
+# They are intentionally generic and do NOT pretend to be adaptive model output.
+SAFE_QUESTIONS = (
+    'می‌توانی از یک تجربه واقعی بگویی که در آن از حل یک مسئله لذت بردی؟',
+    'در آن تجربه دقیقاً چه کاری انجام دادی و کدام بخش برایت جذاب‌تر بود؟',
+    'وقتی مسئله سخت شد، چه راه‌هایی را امتحان کردی؟',
+    'در کارهای گروهی بیشتر از تحلیل، برنامه‌ریزی یا ساختن کدام بخش لذت می‌بری؟',
+    'وقتی آینده شغلی‌ات را تصور می‌کنی، چه چیزی برایت مهم‌تر است و چرا؟',
+    'برای انتخاب بین مهندسی صنایع و کامپیوتر، هنوز درباره چه چیزی مطمئن نیستی؟',
+)
+
+
+def _valid_coach_question(value):
+    return (isinstance(value, str) and bool(value.strip())
+            and len(value.strip()) <= 1300
+            and value.count('؟') + value.count('?') == 1)
+
+
 def coach_question(messages, question_no, client=call_openrouter):
     if not 1 <= question_no <= 6:
         raise ValueError('six-question limit exceeded')
@@ -52,14 +70,27 @@ def coach_question(messages, question_no, client=call_openrouter):
         f'This response MUST contain exactly one new interview question, question {question_no} of at most 6. '
         'No greeting after the first question; keep it concise, Persian, and neutral. '
         'Prioritize concrete experience. The last question must not ask a seventh follow-up. '
-        'Output only the coach message and one question, not JSON.'
+        'Output only the coach message and one question, not JSON. '
+        'Do not include examples phrased as questions, enumerated alternatives, or multiple question marks.'
     )
-    call=[{'role':'system','content':COACH_PROMPT+'\n\n'+context}]+messages
-    result=client(call,json_output=False)
-    # This is a lightweight guard, not a proof of neutrality or correct question semantics.
-    if not result or len(result)>1300 or result.count('؟')+result.count('?')!=1:
-        raise ModelError('پاسخ کوچ با شرط یک سؤال در هر مرحله سازگار نبود. دوباره تلاش کن.')
-    return result
+    request=[{'role':'system','content':COACH_PROMPT+'\n\n'+context}]+messages
+    for attempt in range(2):
+        result=client(request,json_output=False)
+        if _valid_coach_question(result):
+            return result.strip()
+        # The model did respond; this is a format violation, not an API credential error.
+        # Re-ask just once with explicit feedback; do not leak model content to logs/UI.
+        if attempt==0:
+            request=request+[
+                {'role':'assistant','content':result if isinstance(result,str) else ''},
+                {'role':'user','content':(
+                    'پاسخ قبلی با قالب مصاحبه سازگار نبود. فقط یک سؤال کوتاه فارسی '
+                    'با دقیقاً یک علامت سؤال بنویس. هیچ سؤال یا توضیح دیگری اضافه نکن.'
+                )},
+            ]
+    # The pilot remains usable if the provider repeatedly fails the one-question format.
+    # The fallback is a fixed prompt, not evidence of a model-generated adaptive response.
+    return SAFE_QUESTIONS[question_no-1]
 
 
 def _load_json(raw):
